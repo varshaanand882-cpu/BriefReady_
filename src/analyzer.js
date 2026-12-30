@@ -5,7 +5,12 @@ const patterns = [
   { re: /\b(cart|checkout|contact form|login|sign up|dashboard|payment gateway|blog|search|booking)\b/ig, label: 'Feature' },
   { re: /\b(by [A-Z][a-z]+(?: \d{1,2})?|before [^,.!?]+|on [A-Z][a-z]+ \d{1,2})\b/g, label: 'Timeline' },
   { re: /\b(\$|₹|rs\.?\s*)\s?\d[\d,]*(?:\.\d+)?\b/ig, label: 'Budget' },
-  { re: /\b(logo|photos?|images?|content|copy|text)\b/ig, label: 'Content / assets' }
+  { re: /\b(logo|photos?|images?|content|copy|text)\b/ig, label: 'Content / assets' },
+  { re: /\bsee products\b/ig, label: 'Feature' },
+  { re: /\bcheck prices\b/ig, label: 'Feature' },
+  { re: /\bcontact us\b/ig, label: 'Feature' },
+  { re: /\badmin page\b/ig, label: 'Feature' },
+  { re: /\bmanage products\b/ig, label: 'Feature' }
 ];
 
 function unique(arr) {
@@ -17,6 +22,7 @@ function localAnalyze(input) {
   const unclear = [], confirmed = [];
 
   for (const p of patterns) {
+    p.re.lastIndex = 0;
     let m;
     while ((m = p.re.exec(input)) !== null) {
       const quote = m[0];
