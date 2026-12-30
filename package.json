@@ -1,0 +1,8 @@
+{
+  "name": "briefready-ideaforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BriefReady - turn vague client requests into evidence-linked project briefs.",
+  "scripts": {"start": "node server.js", "test": "node --test"},
+  "engines": {"node": ">=18"}
+}
